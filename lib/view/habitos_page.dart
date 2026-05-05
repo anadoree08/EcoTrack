@@ -66,6 +66,34 @@ class _HabitosPageState extends State<HabitosPage> {
             ],
           ),
         ),
+        floatingActionButton: FloatingActionButton(
+          onPressed: () {
+            showDialog(
+              context: context,
+              builder: (context) {
+                TextEditingController controllerInput = TextEditingController();
+
+                return AlertDialog(
+                  title: Text("Novo hábito"),
+                  content: TextField(
+                    controller: controllerInput,
+                    decoration: InputDecoration(hintText: "Digite o hábito"),
+                  ),
+                  actions: [
+                    TextButton(
+                      onPressed: () {
+                        controller.criarHabito(controllerInput.text);
+                        Navigator.pop(context);
+                      },
+                      child: Text("Adicionar"),
+                    ),
+                  ],
+                );
+              },
+            );
+          },
+          child: Icon(Icons.add),
+        ),
 
         // TabBarView (conteúdo)
         body: TabBarView(
